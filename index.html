@@ -1,81 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LNKH</title>
-
-    <style>
-        body {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 4rem 1.5rem;
-            font-family: system-ui, sans-serif;
-            line-height: 1.7;
-            color: #222;
-        }
-
-        h1 {
-            font-size: 3rem;
-            margin-bottom: 0;
-        }
-
-        .tagline {
-            color: #666;
-            margin-top: 0.5rem;
-        }
-
-        section {
-            margin-top: 3rem;
-        }
-
-        a {
-            color: #0057cc;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15171d" media="(prefers-color-scheme: dark)">
+  <title>lnkh.xyz</title>
+  <meta name="description" content="lnkh.xyz is the studio of Lester Ng Kim Ho: a workshop and lab for software, tools, experiments and notes.">
+  <link rel="canonical" href="https://lnkh.xyz/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="lnkh.xyz">
+  <meta property="og:title" content="lnkh.xyz">
+  <meta property="og:description" content="lnkh.xyz is the studio of Lester Ng Kim Ho: a workshop and lab for software, tools, experiments and notes.">
+  <meta property="og:url" content="https://lnkh.xyz/">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.classList.add("js")</script>
+  <link rel="icon" href="/assets/img/monogram-black-on-white-400.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/monogram-black-on-white-400.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
-
-    <h1>LNKH</h1>
-
-    <p class="tagline">
-        A workshop for software, ideas, and experiments.
-    </p>
-
-    <section>
-        <h2>What is LNKH?</h2>
-
-        <p>
-            LNKH is the home of projects, tools, notes,
-            and ongoing experiments by Lester Ng Kim Ho.
-        </p>
-    </section>
-
-    <section>
-        <h2>Current Focus</h2>
-
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>lnkh.xyz</a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+      <nav id="site-nav" aria-label="Main">
         <ul>
-            <li>Software projects</li>
-            <li>Developer tools</li>
-            <li>Church tech ideas</li>
-            <li>AI-assisted workflows</li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="https://lesterngkimho.my">lesterngkimho.my</a></li>
+          <li class="nav-theme"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">theme</button></li>
         </ul>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">theme</button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <h1>lnkh.xyz</h1>
+      <p class="lead">A workshop, literally: a shop full of works in progress.</p>
     </section>
 
     <section>
-        <h2>Links</h2>
-
-        <ul>
-            <li><a href="https://lesterngkimho.my">Personal Website</a></li>
-            <li><a href="https://threads.net/@lnkh.xyz">Threads\</a></li>
-            <li><a href="https://github.com/">GitHub\</a></li>
-        </ul>
+      <h2>What is lnkh.xyz?</h2>
+      <p>lnkh.xyz is the studio of Lester Ng Kim Ho: a workshop and lab for tools, experiments and notes.</p>
     </section>
 
+    <section>
+      <h2>Projects</h2>
+      <ul>
+        <li><a href="/projects/">BananaCina</a>: in development</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Now</h2>
+      <p>Building BananaCina. Also exploring church tech, developer tools and AI-assisted workflows.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 lnkh.xyz · Lester Ng Kim Ho</p>
+    </div>
+  </footer>
+  <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/nav.js" defer></script>
 </body>
 </html>
