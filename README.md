@@ -20,7 +20,7 @@ Then open http://localhost:8000.
 
 ## Where to edit
 
-- **Pages:** each page repeats the same header, footer and menu. Change all of them when you add or rename a page.
+- **Pages:** each page repeats the same header, footer and menu. Change all of them when you add or rename a page. The footer has the copyright line and a credit line.
 - **Menu behaviour:** `assets/js/nav.js` (mobile hamburger), `assets/js/theme.js` (light and dark).
 - **Styles:** `assets/css/style.css`. Colours are CSS variables at the top, and the header toggle switches light and dark (falling back to the system setting). The stylesheet shares its layout and theme system with lesterngkimho.my, with an indigo-blue accent.
 - **Fonts:** Monaspace Neon (body) and Xenon (headings), self-hosted from `assets/fonts/` under the SIL Open Font License (see `assets/fonts/LICENSE-monaspace.txt`). Deliberately rougher than the personal site, which uses Monaspace Argon.
