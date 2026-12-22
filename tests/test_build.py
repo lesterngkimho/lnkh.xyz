@@ -67,6 +67,18 @@ class BuildTests(Copy):
     def test_sitemap_lists_both(self):
         self.assertIn("<loc>https://lnkh.xyz/ms/about/</loc>", build.build()["sitemap.xml"])
 
+    def test_legal_pages_are_bilingual(self):
+        out = build.build()
+        for name in ("privacy", "terms"):
+            page = out[f"games/simplesudoku/{name}/index.html"]
+            for piece in ('id="en"', 'id="ms"', 'href="#ms" lang="ms" data-lang-jump', "/assets/js/lang.js",
+                          "versi bahasa Inggeris akan diguna pakai"):
+                self.assertIn(piece, page)
+            self.assertNotIn(f"ms/games/simplesudoku/{name}/index.html", out)
+            malay = page.split('id="ms"')[1].split("</section>")[0]
+            for href in re.findall(r'href="(/[^"]*)"', malay):
+                self.assertTrue(href.startswith("/ms/"), f"{name}: {href}")
+
 
 if __name__ == "__main__":
     unittest.main()

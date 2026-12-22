@@ -67,6 +67,8 @@ def other(lang: str) -> str:
 
 
 def language_link(page: Page, lang: str, root: Path) -> str:
+    if page.kind == "legal":  # both languages are on this page
+        return '<a href="#ms" lang="ms" data-lang-jump>Bahasa Malaysia</a>'
     target = other(lang)
     name = json.loads(read(root, f"src/strings/{target}.json"))["language_name"]
     route = "home" if page.kind == "404" else page.route
@@ -141,6 +143,7 @@ def tail(page: Page, s: dict) -> str:
         f'      <p class="credits">{s["credits"]}</p>\n'
         "    </div>\n"
         "  </footer>\n" + theme + '  <script src="/assets/js/nav.js" defer></script>\n'
+        + ('  <script src="/assets/js/lang.js" defer></script>\n' if page.kind == "legal" else "")
     )
 
 
@@ -158,7 +161,7 @@ def render(page: Page, lang: str, root: Path = ROOT) -> str:
         skip=s["skip"],
         home=url_for("home", lang),
         header_controls=header_controls(
-            page, s, lang, "" if page.kind == "legal" else language_link(page, lang, root)),
+            page, s, lang, language_link(page, lang, root)),
         main=main,
         tail=tail(page, s),
     )
