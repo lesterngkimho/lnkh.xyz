@@ -79,6 +79,13 @@ class BuildTests(Copy):
             for href in re.findall(r'href="(/[^"]*)"', malay):
                 self.assertTrue(href.startswith("/ms/"), f"{name}: {href}")
 
+    def test_malay_privacy_wording_keeps_english_meaning(self):
+        page = build.build()["games/simplesudoku/privacy/index.html"]
+        self.assertNotIn("tidak sengaja", page)  # reads as "accidentally", not "not knowingly"
+        self.assertIn("secara sedar", page)
+        self.assertNotIn("dirahsiakan identitinya", page)  # "identity kept secret", not "anonymised"
+        self.assertIn("dianonimkan", page)
+
 
 if __name__ == "__main__":
     unittest.main()
