@@ -1,0 +1,12 @@
+{
+  "skip": "Skip to content",
+  "menu_label": "Main",
+  "about": "About",
+  "projects": "Projects",
+  "contact": "Contact",
+  "open_menu": "Open menu",
+  "close_menu": "Close menu",
+  "theme": "theme",
+  "switch_theme": "Switch theme",
+  "credits": "Built with <span role=\"img\" aria-label=\"love\">❤️</span> in <a href=\"https://en.wikipedia.org/wiki/Klang_(city)\">Klang</a>, using <a href=\"https://workers.cloudflare.com/\">Cloudflare Workers</a>, <a href=\"https://claude.ai/\">Claude</a> and <a href=\"https://copilot.microsoft.com/\">Microsoft Copilot</a>."
+}
