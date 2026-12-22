@@ -638,6 +638,26 @@ main {
   }
 }
 
+/* Language link: a menu row on small screens, a pill beside the theme button otherwise */
+.lang-link {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.lang-link + .theme-toggle {
+  margin-left: 0;
+}
+
+@media (min-width: 900px) {
+  .site-header .nav-lang a {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.8rem;
+  }
+}
+
 /* Bilingual legal pages: language switch and divider */
 .lang-switch {
   font-size: 0.9rem;

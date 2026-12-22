@@ -13,7 +13,7 @@ from string import Template
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://lnkh.xyz"
-LANGS = ("en",)
+LANGS = ("en", "ms")
 
 
 @dataclass(frozen=True)
@@ -62,14 +62,38 @@ def content(root: Path, relative: str) -> tuple[dict, str]:
     return meta, text
 
 
+def other(lang: str) -> str:
+    return "ms" if lang == "en" else "en"
+
+
+def language_link(page: Page, lang: str, root: Path) -> str:
+    target = other(lang)
+    name = json.loads(read(root, f"src/strings/{target}.json"))["language_name"]
+    route = "home" if page.kind == "404" else page.route
+    return f'<a href="{url_for(route, target)}" lang="{target}" hreflang="{target}">{name}</a>'
+
+
+def html_attrs(s: dict) -> str:
+    """Wording that theme.js and nav.js put on the page after it loads."""
+    keys = {"theme-word": "theme", "light": "light", "dark": "dark", "to-light": "to_light",
+            "to-dark": "to_dark", "menu-open": "open_menu", "menu-close": "close_menu"}
+    return "".join(f' data-{attr}="{s[key]}"' for attr, key in keys.items())
+
+
 def head_meta(page: Page, meta: dict, lang: str) -> str:
     if page.kind == "404":
         return '  <meta name="robots" content="noindex">\n'
     title, description = meta["title"], meta["description"]
     url = SITE + url_for(page.route, lang)
+    alternates = ""
+    if page.kind == "page":
+        alternates = "".join(
+            f'  <link rel="alternate" hreflang="{code}" href="{SITE}{url_for(page.route, target)}">\n'
+            for code, target in (("en", "en"), ("ms", "ms"), ("x-default", "en")))
     return (
         f'  <meta name="description" content="{description}">\n'
         f'  <link rel="canonical" href="{url}">\n'
+        f'{alternates}'
         '  <meta property="og:type" content="website">\n'
         '  <meta property="og:site_name" content="lnkh.xyz">\n'
         f'  <meta property="og:title" content="{title}">\n'
@@ -83,14 +107,17 @@ def theme_button(s: dict) -> str:
             f'aria-label="{s["switch_theme"]}">{s["theme"]}</button>')
 
 
-def header_controls(page: Page, s: dict, lang: str) -> str:
+def header_controls(page: Page, s: dict, lang: str, link: str) -> str:
     if page.kind == "404":
-        return f"      {theme_button(s)}\n"
+        link = link.replace("<a ", '<a class="lang-link" ', 1)
+        return f"      {link}\n      {theme_button(s)}\n"
     items = []
     for name in ("about", "projects", "contact"):
         current = ' aria-current="page"' if page.nav == name else ""
         items.append(f'          <li><a href="{url_for(name, lang)}"{current}>{s[name]}</a></li>\n')
     items.append('          <li><a href="https://lesterngkimho.my">lesterngkimho.my</a></li>\n')
+    if link:
+        items.append(f'          <li class="nav-lang">{link}</li>\n')
     items.append(f'          <li class="nav-theme">{theme_button(s)}</li>\n')
     return (
         '      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" '
@@ -124,13 +151,14 @@ def render(page: Page, lang: str, root: Path = ROOT) -> str:
     touch = '  <link rel="apple-touch-icon" href="/assets/img/monogram-black-on-white-400.png">\n'
     return Template(read(root, "src/template.html")).substitute(
         lang=lang,
-        html_attrs="",
+        html_attrs=html_attrs(s),
         title=meta["title"],
         head_meta=head_meta(page, meta, lang),
         touch_icon="" if page.kind == "404" else touch,
         skip=s["skip"],
         home=url_for("home", lang),
-        header_controls=header_controls(page, s, lang),
+        header_controls=header_controls(
+            page, s, lang, "" if page.kind == "legal" else language_link(page, lang, root)),
         main=main,
         tail=tail(page, s),
     )

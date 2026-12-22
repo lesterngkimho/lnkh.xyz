@@ -1,0 +1,17 @@
+{
+  "skip": "Langkau ke kandungan",
+  "menu_label": "Utama",
+  "about": "Tentang",
+  "projects": "Projek",
+  "contact": "Hubungi",
+  "open_menu": "Buka menu",
+  "close_menu": "Tutup menu",
+  "theme": "tema",
+  "switch_theme": "Tukar tema",
+  "credits": "Dibina dengan <span role=\"img\" aria-label=\"kasih sayang\">❤️</span> di <a href=\"https://en.wikipedia.org/wiki/Klang_(city)\">Klang</a>, menggunakan <a href=\"https://workers.cloudflare.com/\">Cloudflare Workers</a>, <a href=\"https://claude.ai/\">Claude</a> dan <a href=\"https://copilot.microsoft.com/\">Microsoft Copilot</a>.",
+  "light": "cerah",
+  "dark": "gelap",
+  "to_light": "Tukar kepada tema cerah",
+  "to_dark": "Tukar kepada tema gelap",
+  "language_name": "Bahasa Malaysia"
+}

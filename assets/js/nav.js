@@ -10,7 +10,7 @@
   function setOpen(open) {
     header.classList.toggle('nav-open', open);
     btn.setAttribute('aria-expanded', String(open));
-    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    btn.setAttribute('aria-label', open ? document.documentElement.dataset.menuClose : document.documentElement.dataset.menuOpen);
   }
 
   function isOpen() {

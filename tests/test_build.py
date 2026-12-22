@@ -1,3 +1,5 @@
+import json
+import re
 import shutil
 import sys
 import tempfile
@@ -36,6 +38,34 @@ class BuildTests(Copy):
         with self.assertRaises(SystemExit) as e:
             build.build(tmp)
         self.assertIn("src/pages/about/en.html", str(e.exception))
+
+    def test_pages_are_paired(self):
+        out = build.build()
+        en, ms = out["about/index.html"], out["ms/about/index.html"]
+        self.assertIn('<html lang="ms"', ms)
+        self.assertIn('href="/ms/about/" lang="ms" hreflang="ms">Bahasa Malaysia<', en)
+        self.assertIn('href="/about/" lang="en" hreflang="en">English<', ms)
+        for page in (en, ms):
+            for code, url in (("en", "/about/"), ("ms", "/ms/about/"), ("x-default", "/about/")):
+                self.assertIn(f'<link rel="alternate" hreflang="{code}" href="https://lnkh.xyz{url}">', page)
+        self.assertIn('<link rel="canonical" href="https://lnkh.xyz/ms/about/">', ms)
+
+    def test_malay_links_stay_in_malay(self):
+        pages = {k: v for k, v in build.build().items() if k.startswith("ms/")}
+        self.assertEqual(len(pages), 6)
+        for path, page in pages.items():
+            body = re.sub(r'<(li|a) class="(nav-lang|lang-link)".*?</(li|a)>', "", page.split("<body>")[1])
+            for href in re.findall(r'href="(/[^"]*)"', body):
+                ok = href.startswith(("/ms/", "/assets/")) or (
+                    href.startswith("/games/simplesudoku/") and href.endswith(("privacy/#ms", "terms/#ms")))
+                self.assertTrue(ok, f"{path}: {href}")
+
+    def test_string_files_have_same_keys(self):
+        load = lambda lang: json.loads((build.ROOT / f"src/strings/{lang}.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(load("en")), set(load("ms")))
+
+    def test_sitemap_lists_both(self):
+        self.assertIn("<loc>https://lnkh.xyz/ms/about/</loc>", build.build()["sitemap.xml"])
 
 
 if __name__ == "__main__":

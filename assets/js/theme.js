@@ -7,6 +7,7 @@
   if (!btns.length) return;
   var root = document.documentElement;
   var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  var words = root.dataset; // wording in the page's language, set on <html>
 
   function current() {
     return root.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light');
@@ -16,8 +17,8 @@
     var now = current();
     var next = now === 'dark' ? 'light' : 'dark';
     Array.prototype.forEach.call(btns, function (btn) {
-      btn.textContent = 'theme: ' + now;
-      btn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+      btn.textContent = words.themeWord + ': ' + words[now];
+      btn.setAttribute('aria-label', next === 'dark' ? words.toDark : words.toLight);
     });
   }
 
