@@ -658,6 +658,14 @@ main {
   }
 }
 
+/* Narrow desktop: give the header the full width so the menu, language link and theme fit one row */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .site-header .wrap {
+    width: calc(100% - 2rem);
+    column-gap: 1rem;
+  }
+}
+
 /* Bilingual legal pages: language switch and divider */
 .lang-switch {
   font-size: 0.9rem;
