@@ -7,6 +7,7 @@ Source for [lnkh.xyz](https://lnkh.xyz), the studio of Lester Ng Kim Ho: a works
 - Plain static HTML with no build step.
 - Hosted on Cloudflare Workers. The `main` branch is the production branch.
 - Pages: Home (`index.html`), About (`about/`), Projects (`projects/`) and Contact (`contact/`). The menu and its mobile behaviour match lesterngkimho.my. `/notes` is planned, not built.
+- Games: Simple Sudoku (`games/simplesudoku/`, in development) with its `privacy/` and `terms/`. Legal pages mirror the package name `xyz.lnkh.games.<game>`; apps use `apps/<app>/`. The privacy page carries English and Bahasa Malaysia; keep its English text in step with the policy inside the app.
 
 ## Preview locally
 

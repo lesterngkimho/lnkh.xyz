@@ -638,6 +638,19 @@ main {
   }
 }
 
+/* Bilingual legal pages: language switch and divider */
+.lang-switch {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.legal-lang + .legal-lang {
+  border-top: 1px solid var(--line);
+  margin-top: 3rem;
+  padding-top: 1rem;
+}
+
 /* Footer credit line under the copyright */
 .site-footer p {
   margin: 0;
