@@ -1,0 +1,13 @@
+{
+  // Same settings Cloudflare generated for production, plus "previews",
+  // which branch builds (`wrangler preview`) require.
+  "name": "lnkh-xyz",
+  "compatibility_date": "2026-12-16",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "."
+  },
+  "previews": {}
+}

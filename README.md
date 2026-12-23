@@ -29,7 +29,8 @@ Then open http://localhost:8000.
   - Link to `/ms/...` from Malay pages, and to `.../privacy/#ms` or `.../terms/#ms` for legal pages.
 - **Adding a page:** create its folder under `src/pages/`, add it to `PAGES` in `tools/build.py`, then build.
 - **Checks:** `python3 -m unittest discover -s tests` and `python3 tools/build.py --check`.
-- **Not served:** `.assetsignore` keeps `src/`, `tools/` and `tests/` out of the deployed site.
+- **Not served:** `.assetsignore` keeps `src/`, `tools/`, `tests/` and the config files out of the deployed site.
+- **Hosting settings:** `wrangler.jsonc`. Branch builds fail without its `previews` block.
 - **Menu behaviour:** `assets/js/nav.js` (mobile hamburger), `assets/js/theme.js` (light and dark).
 - **Styles:** `assets/css/style.css`. Colours are CSS variables at the top, and the header toggle switches light and dark (falling back to the system setting). The stylesheet shares its layout and theme system with lesterngkimho.my, with an indigo-blue accent.
 - **Fonts:** Monaspace Neon (body) and Xenon (headings), self-hosted from `assets/fonts/` under the SIL Open Font License (see `assets/fonts/LICENSE-monaspace.txt`). Deliberately rougher than the personal site, which uses Monaspace Argon.

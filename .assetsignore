@@ -3,3 +3,10 @@ __pycache__
 src
 tools
 tests
+.gitignore
+.wrangler
+wrangler.jsonc
+.git
+node_modules
+.env*
+.dev.vars*
