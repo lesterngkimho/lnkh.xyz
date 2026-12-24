@@ -52,12 +52,12 @@ class BuildTests(Copy):
 
     def test_malay_links_stay_in_malay(self):
         pages = {k: v for k, v in build.build().items() if k.startswith("ms/")}
-        self.assertEqual(len(pages), 6)
+        self.assertEqual(len(pages), 7)
         for path, page in pages.items():
             body = re.sub(r'<(li|a) class="(nav-lang|lang-link)".*?</(li|a)>', "", page.split("<body>")[1])
             for href in re.findall(r'href="(/[^"]*)"', body):
                 ok = href.startswith(("/ms/", "/assets/")) or (
-                    href.startswith("/games/simplesudoku/") and href.endswith(("privacy/#ms", "terms/#ms")))
+                    href.startswith(("/games/simplesudoku/", "/games/simplesos/")) and href.endswith(("privacy/#ms", "terms/#ms")))
                 self.assertTrue(ok, f"{path}: {href}")
 
     def test_string_files_have_same_keys(self):
@@ -69,22 +69,23 @@ class BuildTests(Copy):
 
     def test_legal_pages_are_bilingual(self):
         out = build.build()
-        for name in ("privacy", "terms"):
-            page = out[f"games/simplesudoku/{name}/index.html"]
+        for name in [f"{game}/{doc}" for game in ("simplesudoku", "simplesos") for doc in ("privacy", "terms")]:
+            page = out[f"games/{name}/index.html"]
             for piece in ('id="en"', 'id="ms"', 'href="#ms" lang="ms" data-lang-jump', "/assets/js/lang.js",
                           "versi bahasa Inggeris akan diguna pakai"):
                 self.assertIn(piece, page)
-            self.assertNotIn(f"ms/games/simplesudoku/{name}/index.html", out)
+            self.assertNotIn(f"ms/games/{name}/index.html", out)
             malay = page.split('id="ms"')[1].split("</section>")[0]
             for href in re.findall(r'href="(/[^"]*)"', malay):
                 self.assertTrue(href.startswith("/ms/"), f"{name}: {href}")
 
     def test_malay_privacy_wording_keeps_english_meaning(self):
-        page = build.build()["games/simplesudoku/privacy/index.html"]
-        self.assertNotIn("tidak sengaja", page)  # reads as "accidentally", not "not knowingly"
-        self.assertIn("secara sedar", page)
-        self.assertNotIn("dirahsiakan identitinya", page)  # "identity kept secret", not "anonymised"
-        self.assertIn("dianonimkan", page)
+        for game in ("simplesudoku", "simplesos"):
+            page = build.build()[f"games/{game}/privacy/index.html"]
+            self.assertNotIn("tidak sengaja", page)  # reads as "accidentally", not "not knowingly"
+            self.assertIn("secara sedar", page)
+            self.assertNotIn("dirahsiakan identitinya", page)  # "identity kept secret", not "anonymised"
+            self.assertIn("dianonimkan", page)
 
 
 if __name__ == "__main__":

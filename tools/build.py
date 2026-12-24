@@ -31,6 +31,9 @@ PAGES = [
     Page("games/simplesudoku", "page"),
     Page("games/simplesudoku/privacy", "legal"),
     Page("games/simplesudoku/terms", "legal"),
+    Page("games/simplesos", "page"),
+    Page("games/simplesos/privacy", "legal"),
+    Page("games/simplesos/terms", "legal"),
     Page("404", "404"),
 ]
 

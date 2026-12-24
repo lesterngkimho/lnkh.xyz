@@ -8,7 +8,7 @@ Source for [lnkh.xyz](https://lnkh.xyz), the studio of Lester Ng Kim Ho: a works
 - English at `/`, Bahasa Malaysia under `/ms/`. Privacy and terms keep one address each with both languages.
 - Hosted on Cloudflare Workers. The `main` branch is the production branch.
 - Pages: Home (`index.html`), About (`about/`), Projects (`projects/`) and Contact (`contact/`). The menu and its mobile behaviour match lesterngkimho.my. `/notes` is planned, not built.
-- Games: Simple Sudoku (`games/simplesudoku/`, in development) with its `privacy/` and `terms/`. Legal pages mirror the package name `xyz.lnkh.games.<game>`; apps use `apps/<app>/`. The privacy page carries English and Bahasa Malaysia; keep its English text in step with the policy inside the app.
+- Games: Simple Sudoku (`games/simplesudoku/`) and Simple SOS (`games/simplesos/`), both in development, each with `privacy/` and `terms/`. Legal pages mirror the package name `xyz.lnkh.games.<game>`; apps use `apps/<app>/`. Legal pages carry English and Bahasa Malaysia; keep the English text in step with the policy inside each app.
 
 ## Preview locally
 
